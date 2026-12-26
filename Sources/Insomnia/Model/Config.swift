@@ -41,7 +41,7 @@ struct Config: Codable, Equatable, Sendable {
     // Coding agents
     /// Start a session when a coding agent works and end it when every agent
     /// is done (`AgentAutopilot`).
-    var followAgents: Bool = false
+    var followAgents: Bool = true
     /// Count a browser download as work too.
     var followDownloads: Bool = true
     /// Count a busy command in a terminal as work too.
@@ -51,7 +51,9 @@ struct Config: Codable, Equatable, Sendable {
     /// On battery with the lid open, also hold the display on during work.
     var screenOnBattery: Bool = false
     /// Plugged in with the lid open, the display never turns off.
-    var screenOnPluggedIn: Bool = false
+    var screenOnPluggedIn: Bool = true
+    /// The work window was made the menu bar style once.
+    var workPanelIntroduced: Bool = false
 
     // Session
     /// Preset durations in seconds, the choices for the default session
@@ -243,6 +245,7 @@ struct Config: Codable, Equatable, Sendable {
         awakeApps = try c.decodeIfPresent([String].self, forKey: .awakeApps) ?? d.awakeApps
         screenOnBattery = try c.decodeIfPresent(Bool.self, forKey: .screenOnBattery) ?? d.screenOnBattery
         screenOnPluggedIn = try c.decodeIfPresent(Bool.self, forKey: .screenOnPluggedIn) ?? d.screenOnPluggedIn
+        workPanelIntroduced = try c.decodeIfPresent(Bool.self, forKey: .workPanelIntroduced) ?? d.workPanelIntroduced
         presets = try c.decodeIfPresent([TimeInterval].self, forKey: .presets) ?? d.presets
         defaultPreset = try c.decodeIfPresent(TimeInterval.self, forKey: .defaultPreset) ?? d.defaultPreset
         // A value this build does not know falls back to hours; it must not

@@ -147,7 +147,7 @@ file and explains how upgrades replace them.
    after the last of them stops. A click on the eye in the Popover style
    then shows what runs now, with a click on a row going to its terminal,
    and how today's time was spent. After a lid close it shows what finished
-   meanwhile. It is off by default. [docs/auto.md](docs/auto.md) says what
+   meanwhile. This fork turns it on by default. [docs/auto.md](docs/auto.md) says what
    counts as work and what is read.
 9. **From a script or an agent.** The app's binary drives the running app:
 

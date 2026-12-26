@@ -1,7 +1,7 @@
 # Auto
 
 Auto starts a session while something works and ends it 60 seconds after the
-last work stops. It is off by default. Turn it on with **Auto** next to the
+last work stops. This fork turns it on by default. Switch it with **Auto** next to the
 duration fields or under Automatic in Settings.
 
 | Work | How it is noticed | Counts while |
@@ -24,7 +24,7 @@ stop the detection. Insomnia then sees no work and the Mac sleeps as usual.
 - **Battery and heat rules** end an automatic session like any other, and none
   starts below the battery level that ends one.
 - **The screen** can stay on while plugged in, or on battery during work. Both
-  are separate switches, off by default, and only apply with the lid open.
+  are separate switches (this fork turns the first on), and only apply with the lid open.
 - **Terminal commands** are shown by name and subcommand only, such as
   `npm install`, because other arguments can hold passwords. Editors, shells,
   `ssh` and similar programs that wait for you do not count.

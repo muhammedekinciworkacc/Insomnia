@@ -134,6 +134,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 Log.error("could not save config after the launch at login check: \(error.localizedDescription)")
             }
         }
+        // The work window is the popover: shown once to a config from before
+        // it; the style stays the user's choice after that.
+        if !manager.config.workPanelIntroduced {
+            manager.updateConfig {
+                $0.menuBarMode = .popover
+                $0.workPanelIntroduced = true
+            }
+        }
         let settings = SettingsWindow { [manager, secrets, locationPermission, loginItem, releases, agents] in
             SettingsView(
                 manager: manager,
